@@ -47,6 +47,8 @@ graph TD
 - **[wsbrokerclient](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbrokerclient)**: Go client library for connecting edge devices, applications, and services to `wsbroker`.
 - **[minivault](https://gitlab.switch.ch/ub-unibas/cloudservices/minivault)**: Micro-PKI and certificate authority service issuing X.509 certificates to enforce mutual TLS (mTLS) and fine-grained channel permissions.
 - **[minivaultclient](https://gitlab.switch.ch/ub-unibas/cloudservices/minivaultclient)**: Go client library handling automated certificate retrieval and renewal with `minivault`.
+- **[client-java](https://github.com/Open-LibraryConnect/client-java)**: Java client libraries (`minivaultclient`, `certloader`, `wsbrokerclient`) providing dynamic mTLS certificate rotation and real-time WebSocket communication for JVM applications.
+- **[rfid-java](https://github.com/Open-LibraryConnect/rfid-java)**: RFID hardware integration suite and headless daemon (`rfid-headless`) for FEIG RFID readers, ISO 28560-2 tag handling, and real-time event dispatching over OLC WebSockets.
 
 ---
 

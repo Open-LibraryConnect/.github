@@ -15,6 +15,8 @@ The core objective is to maximize public utility, accessibility, and operational
 - [Core Components & Repositories](#core-components--repositories)
   - [Communication Backbone (`wsbroker` & `wsbrokerclient`)](#communication-backbone-wsbroker--wsbrokerclient)
   - [Security & Identity Infrastructure (`minivault` & `minivaultclient`)](#security--identity-infrastructure-minivault--minivaultclient)
+  - [Java Client SDKs (`client-java`)](#java-client-sdks-client-java)
+  - [RFID & Hardware Integration (`rfid-java`)](#rfid--hardware-integration-rfid-java)
 - [Security & Communication Flows](#security--communication-flows)
   - [Mutual TLS & Certificate Issuance Flow](#mutual-tls--certificate-issuance-flow)
   - [Event & Message Flow](#event--message-flow)
@@ -120,9 +122,11 @@ graph TB
 | Component             | Repository                                                                                           | Language | Description                                                                                                                                |
 | :-------------------- | :--------------------------------------------------------------------------------------------------- | :------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
 | **`wsbroker`**        | [wsbroker on GitLab](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbroker)             | Go       | Central WebSocket broker routing messages between hardware clients, backend services, and displays over encrypted connections.             |
-| **`wsbrokerclient`**  | [wsbrokerclient on GitLab](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbrokerclient) | Go       | Official Go client library for connecting services and devices to`wsbroker` with automated reconnection and channel subscription handling. |
+| **`wsbrokerclient`**  | [wsbrokerclient on GitLab](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbrokerclient) | Go       | Official Go client library for connecting services and devices to `wsbroker` with automated reconnection and channel subscription handling. |
 | **`minivault`**       | [minivault on GitLab](https://gitlab.switch.ch/ub-unibas/cloudservices/minivault)                    | Go       | Lightweight micro-CA service providing automated certificate lifecycle management and mTLS credentials for fine-grained authorization.     |
-| **`minivaultclient`** | [minivaultclient on GitLab](https://gitlab.switch.ch/ub-unibas/cloudservices/minivaultclient)        | Go       | Go client library for interacting with`minivault`, handling automated certificate retrieval, storage, and renewal.                         |
+| **`minivaultclient`** | [minivaultclient on GitLab](https://gitlab.switch.ch/ub-unibas/cloudservices/minivaultclient)        | Go       | Go client library for interacting with `minivault`, handling automated certificate retrieval, storage, and renewal.                         |
+| **`client-java`**     | [client-java on GitHub](https://github.com/Open-LibraryConnect/client-java)                          | Java     | Java client libraries for `minivault` and `wsbroker` with automated X.509 certificate rotation (`certloader`) and WebSocket communication. |
+| **`rfid-java`**       | [rfid-java on GitHub](https://github.com/Open-LibraryConnect/rfid-java)                              | Java     | Hardware integration suite and `rfid-headless` background daemon for FEIG RFID readers, ISO 28560-2 tag processing, and OLC event routing.|
 
 ### Communication Backbone (`wsbroker` & `wsbrokerclient`)
 
@@ -139,6 +143,22 @@ Security is maintained via cryptographic zero-trust principles:
 - **Mutual TLS (mTLS)**: Every client authenticates itself with an X.509 client certificate, while validating the server's identity.
 - **Fine-Grained Permissions**: Certificate subjects and extensions encode client identities and authorized channels, preventing unauthorized device spoofing or eavesdropping.
 - **Automated Lifecycle**: The `minivaultclient` takes care of initial bootstrapping and automated certificate renewal without manual operator intervention.
+
+### Java Client SDKs (`client-java`)
+
+The [`client-java`](https://github.com/Open-LibraryConnect/client-java) repository provides native Java libraries for integrating JVM-based applications, services, and hardware controllers into Open Library Connect:
+
+- **`minivaultclient`**: Java client library for requesting and renewing certificates and CA bundles from the MiniVault PKI service.
+- **`certloader`**: Dynamic X.509 certificate and trust manager supporting automated certificate rotation without JVM restarts.
+- **`wsbrokerclient`**: Asynchronous WebSocket, REST, and NTP client library with auto-reconnection, typed event routing, and mTLS support.
+
+### RFID & Hardware Integration (`rfid-java`)
+
+The [`rfid-java`](https://github.com/Open-LibraryConnect/rfid-java) repository provides hardware integration tools for library RFID management:
+
+- **`rfid-headless`**: Autonomous background daemon (Windows, Linux, Raspberry Pi) interfacing with FEIG electronic RFID readers and dispatching real-time tag events directly to the OLC WebSocket broker.
+- **`rfid-core`**: Core library for FEIG SDK Gen3 reader control and ISO 28560-2 (Finnish Data Model) tag decoding and encoding.
+- **`rfid-inventory`**: Desktop GUI application for tag inspection, inventory audits, and hardware diagnostics.
 
 ---
 

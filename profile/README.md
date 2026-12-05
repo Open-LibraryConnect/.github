@@ -6,6 +6,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://golang.org)
+[![Java](https://img.shields.io/badge/Java-25+-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org)
 [![Security](https://img.shields.io/badge/Security-mTLS%20Zero--Trust-success)](https://github.com)
 [![Architecture](https://img.shields.io/badge/Architecture-Event--Driven-orange)](https://github.com)
 
@@ -81,6 +82,8 @@ graph TB
 | **[`wsbrokerclient`](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbrokerclient)** | Official client library for integrating applications and hardware microservices with `wsbroker`. | Go |
 | **[`minivault`](https://gitlab.switch.ch/ub-unibas/cloudservices/minivault)** | Lightweight micro-PKI service providing automated certificate lifecycle management and topic-level access control. | Go, X.509, mTLS |
 | **[`minivaultclient`](https://gitlab.switch.ch/ub-unibas/cloudservices/minivaultclient)** | Go client library handling automated certificate retrieval, storage, and renewal against `minivault`. | Go |
+| **[`client-java`](https://github.com/Open-LibraryConnect/client-java)** | Java client libraries for the OLC ecosystem (`minivaultclient`, `certloader`, `wsbrokerclient`) with dynamic certificate rotation and WebSocket communication. | Java, mTLS, WebSockets, REST |
+| **[`rfid-java`](https://github.com/Open-LibraryConnect/rfid-java)** | Library RFID management suite, ISO 28560-2 tag processing, FEIG reader integration, and autonomous `rfid-headless` daemon. | Java, FEIG SDK Gen3, ISO 15693 / 28560-2 |
 
 ---
 
