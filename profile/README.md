@@ -5,7 +5,7 @@
 **Open, secure, and vendor-independent infrastructure modernizing library ecosystems.**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go&logoColor=white)](https://golang.org)
+[![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://golang.org)
 [![Security](https://img.shields.io/badge/Security-mTLS%20Zero--Trust-success)](https://github.com)
 [![Architecture](https://img.shields.io/badge/Architecture-Event--Driven-orange)](https://github.com)
 
