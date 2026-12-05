@@ -1,16 +1,58 @@
-# Open Library Connect
+# Open Library Connect Overview
 
-Herzlich willkommen zur Dokumentation von **%product%**.
+**Open Library Connect (OLC)** is an open, vendor-independent infrastructure initiative designed to connect analogue library components, digital signage, reading rooms, and library management systems into a unified, secure ecosystem.
 
-Dieses Projekt dient als zentrale Dokumentation, die mit [JetBrains Writerside](https://www.jetbrains.com/writerside/) gepflegt und veröffentlicht wird.
+---
 
-## Überblick
+## Mission & Goals
 
-Hier entsteht die Dokumentation für Open Library Connect.
+The project aims to provide an open architecture built on free and open-source software (FOSS), eliminating proprietary lock-in and avoiding high licensing costs for libraries:
 
-## Struktur
+- **Hardware & Peripherals**: Interconnect RFID gates/readers, barcode scanners, circulation desks, and self-service kiosks.
+- **Display Systems**: Deliver real-time information and content to controllable public screens and digital reading rooms.
+- **Catalog & Digital Integration**: Link seamlessly with library management systems (ILS/LMS), OPACs, and digital archives.
+- **Simplicity & Accessibility**: Ensure small community libraries with limited network capabilities can participate without costly infrastructure changes (e.g. no VPNs or public static IPs needed).
 
-- **Themen (`topics/`)**: Enthält alle Inhaltsseiten im Markdown- (`.md`) oder XML-Topic-Format (`.topic`).
-- **Medien (`images/`)**: Enthält Grafiken, Diagramme und Screenshots.
-- **Inhaltsverzeichnis (`olc.tree`)**: Definiert die hierarchische Struktur und Navigation der Dokumentation.
-- **Konfiguration (`writerside.cfg`)**: Zentrale Konfigurationsdatei für das Dokumentationsmodul.
+---
+
+## Core Components
+
+```mermaid
+graph TD
+    subgraph "Trust Authority"
+        MV["minivault (mTLS CA)"]
+    end
+    subgraph "Messaging Backbone"
+        WSB["wsbroker (WebSocket Broker)"]
+    end
+    subgraph "Connected Endpoints"
+        HW["Hardware & Peripherals (RFID, Barcode, Desks)"]
+        DS["Displays & Digital Reading Rooms"]
+        CAT["Library Catalogs & ILS/LMS"]
+    end
+
+    MV -.->|"Issues Certificates"| HW
+    MV -.->|"Issues Certificates"| DS
+    MV -.->|"Issues Certificates"| CAT
+    MV -.->|"Issues Certificates"| WSB
+
+    HW ===|"mTLS WebSockets"| WSB
+    DS ===|"mTLS WebSockets"| WSB
+    CAT ===|"mTLS WebSockets"| WSB
+```
+
+### Key Repositories
+
+- **[wsbroker](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbroker)**: Central WebSocket messaging hub facilitating full-duplex communication over standard web ports.
+- **[wsbrokerclient](https://gitlab.switch.ch/ub-unibas/library-infrastructure/wsbrokerclient)**: Go client library for connecting edge devices, applications, and services to `wsbroker`.
+- **[minivault](https://gitlab.switch.ch/ub-unibas/cloudservices/minivault)**: Micro-PKI and certificate authority service issuing X.509 certificates to enforce mutual TLS (mTLS) and fine-grained channel permissions.
+- **[minivaultclient](https://gitlab.switch.ch/ub-unibas/cloudservices/minivaultclient)**: Go client library handling automated certificate retrieval and renewal with `minivault`.
+
+---
+
+## Security Model
+
+All communication across Open Library Connect is secured using **Mutual TLS (mTLS)**:
+1. Every client (station, reader, screen, backend service) obtains an X.509 certificate via `minivault`.
+2. When connecting to `wsbroker`, both parties verify each other's cryptographic identity.
+3. Access to specific WebSocket channels and topics is restricted based on client identity and permissions embedded within the certificate.
